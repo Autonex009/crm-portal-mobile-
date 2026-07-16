@@ -1,4 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens — "Indigo & Slate".
+ * Values are space-separated RGB channels so Tailwind can apply <alpha-value>
+ * (e.g. bg-primary/10). Light theme lives in :root; dark theme swaps the same
+ * variables under prefers-color-scheme, so every token-based class adapts
+ * automatically with the device appearance.
+ */
 :root {
+  --color-canvas: 246 247 251; /* cool near-white page */
+  --color-surface: 255 255 255; /* cards */
+  --color-surface-2: 240 242 248; /* subtle inset / chip */
+  --color-chip: 240 242 248;
+  --color-ink: 15 23 42; /* slate-900 — primary text */
+  --color-ink-2: 30 41 59; /* slate-800 */
+  --color-sub: 71 85 105; /* slate-600 */
+  --color-muted: 100 116 139; /* slate-500 */
+  --color-faint: 148 163 184; /* slate-400 */
+  --color-divider: 236 239 244;
+  --color-border: 226 232 240; /* slate-200 */
+  --color-track: 226 232 240;
+  --color-primary: 79 70 229; /* indigo-600 — brand accent */
+  --color-primary-fg: 255 255 255;
+  --color-accent: 79 70 229;
+  --color-feature: 30 27 75; /* indigo-950 — hero card */
+  --color-danger: 220 38 38;
+  --color-danger-border: 251 207 207;
+  --color-success: 22 163 74;
+
   --font-display:
     Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
     Segoe UI Symbol, Noto Color Emoji;
@@ -6,4 +37,28 @@
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
   --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
   --font-serif: Georgia, 'Times New Roman', serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: 11 13 20; /* near-black with a hint of indigo */
+    --color-surface: 22 24 33;
+    --color-surface-2: 30 33 45;
+    --color-chip: 30 33 45;
+    --color-ink: 241 245 249; /* slate-100 */
+    --color-ink-2: 226 232 240; /* slate-200 */
+    --color-sub: 203 213 225; /* slate-300 */
+    --color-muted: 148 163 184; /* slate-400 */
+    --color-faint: 100 116 139; /* slate-500 */
+    --color-divider: 39 42 55;
+    --color-border: 45 49 63;
+    --color-track: 45 49 63;
+    --color-primary: 129 140 248; /* indigo-400 — brighter on dark */
+    --color-primary-fg: 17 18 26;
+    --color-accent: 129 140 248;
+    --color-feature: 30 27 75;
+    --color-danger: 248 113 113;
+    --color-danger-border: 91 46 46;
+    --color-success: 74 222 128;
+  }
 }
