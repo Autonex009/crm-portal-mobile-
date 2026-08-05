@@ -22,6 +22,7 @@ export const routes = {
   editContact: (id: string) => (`/contacts/${id}/edit` as Href),
 
   companies: '/companies' as Href,
+  companyDetail: (id: string) => (`/companies/${id}` as Href),
   docDetail: (id: string) => (`/billing/${id}` as Href),
 
   addLead: '/add-lead' as Href,

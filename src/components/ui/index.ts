@@ -3,6 +3,7 @@
 export { Avatar } from './Avatar';
 export { Card } from './Card';
 export { Chip } from './Chip';
+export { CreativeThemeSwitch } from './CreativeThemeSwitch';
 export { EmptyState } from './EmptyState';
 export { Fab } from './Fab';
 export { FormField } from './FormField';
