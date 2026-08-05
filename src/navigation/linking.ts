@@ -4,6 +4,6 @@
 
 import * as Linking from 'expo-linking';
 
-export const scheme = 'myapp';
+export const scheme = 'crmmobile';
 
 export const linkingPrefix = Linking.createURL('/');

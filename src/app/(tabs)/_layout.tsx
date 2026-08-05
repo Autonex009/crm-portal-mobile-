@@ -1,10 +1,12 @@
-import { Tabs, useRouter } from 'expo-router';
+import { useEffect } from 'react';
+import { Tabs } from 'expo-router';
 import { useColorScheme } from 'nativewind';
 import { Pressable, Text, View } from 'react-native';
-import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
 
-import { routes } from '@/navigation/routes';
 import { useUIStore } from '@/store/useUIStore';
 
 export default function TabsLayout() {
@@ -48,16 +50,20 @@ export default function TabsLayout() {
 
 function FloatingTabBar({ state, descriptors, navigation }: any) {
   const { bottom } = useSafeAreaInsets();
-  const tabBarVisible = useUIStore((state) => state.tabBarVisible);
+  const tabBarVisible = useUIStore((s) => s.tabBarVisible);
+
+  const translateY = useSharedValue(0);
+  const opacityVal = useSharedValue(1);
+
+  useEffect(() => {
+    translateY.value = withTiming(tabBarVisible ? 0 : 120, { duration: 250 });
+    opacityVal.value = withTiming(tabBarVisible ? 1 : 0, { duration: 200 });
+  }, [tabBarVisible]);
 
   const animatedStyle = useAnimatedStyle(() => {
     return {
-      transform: [
-        {
-          translateY: withTiming(tabBarVisible ? 0 : 120, { duration: 250 }),
-        },
-      ],
-      opacity: withTiming(tabBarVisible ? 1 : 0, { duration: 200 }),
+      transform: [{ translateY: translateY.value }],
+      opacity: opacityVal.value,
     };
   });
 
@@ -74,15 +80,15 @@ function FloatingTabBar({ state, descriptors, navigation }: any) {
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'space-around',
-          shadowColor: '#000',
-          shadowOffset: { width: 0, height: 6 },
-          shadowOpacity: 0.12,
-          shadowRadius: 10,
-          elevation: 6,
+          shadowColor: '#4F46E5',
+          shadowOffset: { width: 0, height: 8 },
+          shadowOpacity: 0.15,
+          shadowRadius: 16,
+          elevation: 8,
         },
         animatedStyle,
       ]}
-      className="bg-surface/95 border border-border/80"
+      className="bg-surface/95 dark:bg-surface/95 border border-border/80"
     >
       {state.routes.map((route: any, index: number) => {
         const { options } = descriptors[route.key];
@@ -96,6 +102,10 @@ function FloatingTabBar({ state, descriptors, navigation }: any) {
         const isFocused = state.index === index;
 
         const onPress = () => {
+          try {
+            Haptics.selectionAsync();
+          } catch {}
+
           const event = navigation.emit({
             type: 'tabPress',
             target: route.key,
@@ -107,11 +117,13 @@ function FloatingTabBar({ state, descriptors, navigation }: any) {
           }
         };
 
-        let glyph = '⌂';
-        if (route.name === 'billing') {
-          glyph = '₹';
+        let iconName: keyof typeof Ionicons.glyphMap = 'home-outline';
+        if (route.name === 'index') {
+          iconName = isFocused ? 'home' : 'home-outline';
+        } else if (route.name === 'billing') {
+          iconName = isFocused ? 'receipt' : 'receipt-outline';
         } else if (route.name === 'more') {
-          glyph = '≡';
+          iconName = isFocused ? 'grid' : 'grid-outline';
         }
 
         return (
@@ -120,14 +132,20 @@ function FloatingTabBar({ state, descriptors, navigation }: any) {
             onPress={onPress}
             className="flex-1 items-center justify-center h-full"
           >
-            <View className={`items-center justify-center w-12 h-12 rounded-full ${isFocused ? 'bg-primary/10' : ''}`}>
-              <Text 
-                className={`text-xl font-bold leading-none ${isFocused ? 'text-primary' : 'text-faint'}`}
-              >
-                {glyph}
-              </Text>
-              <Text 
-                className={`text-[10px] font-bold mt-0.5 leading-none ${isFocused ? 'text-primary' : 'text-faint'}`}
+            <View
+              className={`items-center justify-center px-4 py-1.5 rounded-full ${
+                isFocused ? 'bg-primary/10 dark:bg-primary/20' : ''
+              }`}
+            >
+              <Ionicons
+                name={iconName}
+                size={22}
+                color={isFocused ? '#4F46E5' : '#94A3B8'}
+              />
+              <Text
+                className={`text-[10px] font-bold mt-0.5 ${
+                  isFocused ? 'text-primary' : 'text-faint'
+                }`}
               >
                 {label}
               </Text>
